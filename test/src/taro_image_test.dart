@@ -104,23 +104,25 @@ void main() {
       expect(image2, equals(image1));
     });
 
-    test('equality compares headers by content when useHeadersHashCode is true',
-        () {
-      // Map.of creates distinct instances with the same entries.
-      final image1 = TaroImage(
-        url1,
-        headers: Map.of({'Auth': '1'}),
-        useHeadersHashCode: true,
-      );
-      final image2 = TaroImage(
-        url1,
-        headers: Map.of({'Auth': '1'}),
-        useHeadersHashCode: true,
-      );
+    test(
+      'equality compares headers by content when useHeadersHashCode is true',
+      () {
+        // Map.of creates distinct instances with the same entries.
+        final image1 = TaroImage(
+          url1,
+          headers: Map.of({'Auth': '1'}),
+          useHeadersHashCode: true,
+        );
+        final image2 = TaroImage(
+          url1,
+          headers: Map.of({'Auth': '1'}),
+          useHeadersHashCode: true,
+        );
 
-      expect(image1, equals(image2));
-      expect(image1.hashCode, equals(image2.hashCode));
-    });
+        expect(image1, equals(image2));
+        expect(image1.hashCode, equals(image2.hashCode));
+      },
+    );
 
     test('hashCode differs for different useHeadersHashCode', () {
       const image1 = TaroImage(url1, useHeadersHashCode: false);
@@ -194,13 +196,15 @@ void main() {
 
       when(mockStorageLoader.load(url: url1, headers: anyNamed('headers')))
           .thenAnswer((_) async => null);
-      when(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenThrow(Exception('Network Error'));
+      when(
+        mockNetworkLoader.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
+        ),
+      ).thenThrow(Exception('Network Error'));
 
       final reported = <FlutterErrorDetails>[];
       final previousOnError = FlutterError.onError;
