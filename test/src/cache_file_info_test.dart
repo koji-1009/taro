@@ -32,10 +32,7 @@ void main() {
 
     test('toJson format', () {
       final expireAt = DateTime.utc(2024, 1, 1, 0, 0, 0);
-      final info = CacheFileInfo(
-        contentType: 'text/plain',
-        expireAt: expireAt,
-      );
+      final info = CacheFileInfo(contentType: 'text/plain', expireAt: expireAt);
 
       final json = info.toJson();
 
@@ -44,10 +41,7 @@ void main() {
     });
 
     test('toJson with null expireAt produces null value', () {
-      const info = CacheFileInfo(
-        contentType: 'image/jpeg',
-        expireAt: null,
-      );
+      const info = CacheFileInfo(contentType: 'image/jpeg', expireAt: null);
 
       final json = info.toJson();
 
@@ -88,10 +82,7 @@ void main() {
       ];
 
       for (final type in types) {
-        final info = CacheFileInfo(
-          contentType: type,
-          expireAt: null,
-        );
+        final info = CacheFileInfo(contentType: type, expireAt: null);
 
         final restored = CacheFileInfo.fromJson(info.toJson());
         expect(restored.contentType, equals(type));

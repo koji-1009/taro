@@ -12,10 +12,7 @@ import 'package:taro/src/network/web_fetch.dart';
 /// inspect what the init built by [RequestInit] actually carries.
 @JS('Request')
 extension type _Request._(JSObject _) implements JSObject {
-  external factory _Request(
-    String url,
-    RequestInit init,
-  );
+  external factory _Request(String url, RequestInit init);
 
   external _Headers get headers;
 }
@@ -33,9 +30,7 @@ void main() {
 
       final request = _Request(
         'https://example.com/image.png',
-        RequestInit(
-          headers: headers,
-        ),
+        RequestInit(headers: headers),
       );
 
       expect(request.headers.get('x-taro'), equals('value'));

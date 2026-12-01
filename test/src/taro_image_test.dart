@@ -183,8 +183,7 @@ void main() {
       expect(image.toString(), contains('useHeadersHashCode: false'));
     });
 
-    testWidgets(
-        'reports the image provider and key when loading fails without '
+    testWidgets('reports the image provider and key when loading fails without '
         'an error listener', (tester) async {
       final mockNetworkLoader = MockTaroLoaderNetwork();
       final mockStorageLoader = MockTaroLoaderStorage();
@@ -215,7 +214,7 @@ void main() {
       // No `onError` listener, so the failure is reported to FlutterError.
       image
           .resolve(ImageConfiguration.empty)
-          .addListener(ImageStreamListener((_, __) {}));
+          .addListener(ImageStreamListener((_, _) {}));
 
       await tester.pump();
       await tester.pump(Duration.zero);

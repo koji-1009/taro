@@ -21,9 +21,7 @@ class TaroLoaderStorage {
         filename: _filename(url: url, headers: headers),
       );
     } on Exception catch (exception) {
-      throw TaroStorageException(
-        exception: exception,
-      );
+      throw TaroStorageException(exception: exception);
     }
   }
 
@@ -43,9 +41,7 @@ class TaroLoaderStorage {
         expireAt: expireAt,
       );
     } on Exception catch (exception) {
-      throw TaroStorageException(
-        exception: exception,
-      );
+      throw TaroStorageException(exception: exception);
     }
   }
 
@@ -63,13 +59,14 @@ class TaroLoaderStorage {
     }
 
     // Header names are case-insensitive and their order does not matter.
-    final entries = [
-      for (final entry in headers.entries)
-        [entry.key.toLowerCase(), entry.value],
-    ]..sort((a, b) {
-        final byName = a[0].compareTo(b[0]);
-        return byName != 0 ? byName : a[1].compareTo(b[1]);
-      });
+    final entries =
+        [
+          for (final entry in headers.entries)
+            [entry.key.toLowerCase(), entry.value],
+        ]..sort((a, b) {
+          final byName = a[0].compareTo(b[0]);
+          return byName != 0 ? byName : a[1].compareTo(b[1]);
+        });
     return '${sha256.convert(utf8.encode(jsonEncode([url, entries])))}';
   }
 }

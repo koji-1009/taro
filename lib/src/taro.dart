@@ -66,11 +66,7 @@ class Taro {
       );
     }
     _loader.changeNetworkLoader(
-      networkLoader.copyWith(
-        client: client.copyWith(
-          timeout: timeout,
-        ),
-      ),
+      networkLoader.copyWith(client: client.copyWith(timeout: timeout)),
     );
   }
 
@@ -141,11 +137,7 @@ class Taro {
       customCacheDuration: customCacheDuration ?? _customCacheDuration,
     );
 
-    return ResizeImage.resizeIfNeeded(
-      cacheWidth,
-      cacheHeight,
-      image,
-    );
+    return ResizeImage.resizeIfNeeded(cacheWidth, cacheHeight, image);
   }
 
   /// Loads the data from the provided URL and returns it as a byte array.

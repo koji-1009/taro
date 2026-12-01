@@ -21,8 +21,7 @@ class _CustomHttpClient implements TaroHttpClient {
   Future<TaroHttpResponse> get({
     required Uri uri,
     required Map<String, String> headers,
-  }) =>
-      throw UnimplementedError();
+  }) => throw UnimplementedError();
 }
 
 void main() {
@@ -57,40 +56,42 @@ void main() {
       expect(Taro.instance, same(taro));
     });
 
-    test('loadBytes delegates to loader which uses storage and network',
-        () async {
-      const url = 'https://example.com/image.png';
-      final bytes = Uint8List.fromList([1, 2, 3]);
-      final headers = {'Auth': 'Token'};
+    test(
+      'loadBytes delegates to loader which uses storage and network',
+      () async {
+        const url = 'https://example.com/image.png';
+        final bytes = Uint8List.fromList([1, 2, 3]);
+        final headers = {'Auth': 'Token'};
 
-      when(mockStorageLoader.load(url: url, headers: headers))
-          .thenAnswer((_) async => null);
-      when(mockNetworkLoader.load(
-        url: url,
-        headers: headers,
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: bytes,
-          contentType: 'image/png',
-          expireAt: null,
-        ),
-      );
+        when(mockStorageLoader.load(url: url, headers: headers))
+            .thenAnswer((_) async => null);
+        when(
+          mockNetworkLoader.load(
+            url: url,
+            headers: headers,
+            checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+            ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+            customCacheDuration: anyNamed('customCacheDuration'),
+          ),
+        ).thenAnswer(
+          (_) async => (bytes: bytes, contentType: 'image/png', expireAt: null),
+        );
 
-      final result = await taro.loadBytes(url, headers: headers);
+        final result = await taro.loadBytes(url, headers: headers);
 
-      expect(result, equals(bytes));
-      verify(mockStorageLoader.load(url: url, headers: headers)).called(1);
-      verify(mockNetworkLoader.load(
-        url: url,
-        headers: headers,
-        checkMaxAgeIfExist: false,
-        ifThrowMaxAgeHeaderError: false,
-        customCacheDuration: null,
-      )).called(1);
-    });
+        expect(result, equals(bytes));
+        verify(mockStorageLoader.load(url: url, headers: headers)).called(1);
+        verify(
+          mockNetworkLoader.load(
+            url: url,
+            headers: headers,
+            checkMaxAgeIfExist: false,
+            ifThrowMaxAgeHeaderError: false,
+            customCacheDuration: null,
+          ),
+        ).called(1);
+      },
+    );
 
     test('loadImageProvider returns TaroImage', () {
       const url = 'https://example.com/image.png';
@@ -124,120 +125,128 @@ void main() {
       const url = 'https://example.com/image.png';
       when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
           .thenThrow(Exception('Storage error'));
-      when(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: Uint8List(1),
-          contentType: 'image/png',
-          expireAt: null,
+      when(
+        mockNetworkLoader.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
         ),
+      ).thenAnswer(
+        (_) async =>
+            (bytes: Uint8List(1), contentType: 'image/png', expireAt: null),
       );
 
       await taro.loadBytes(url);
       expect(callbackCalled, isTrue);
     });
 
-    test('configure does not reset customCacheDuration when not provided',
-        () async {
-      taro.customCacheDuration = const Duration(minutes: 10);
-      taro.configure(checkMaxAgeIfExist: true);
+    test(
+      'configure does not reset customCacheDuration when not provided',
+      () async {
+        taro.customCacheDuration = const Duration(minutes: 10);
+        taro.configure(checkMaxAgeIfExist: true);
 
-      const url = 'https://example.com/image.png';
-      when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
-          .thenAnswer((_) async => null);
-      when(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: Uint8List(0),
-          contentType: 'image/png',
-          expireAt: null,
-        ),
-      );
+        const url = 'https://example.com/image.png';
+        when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
+            .thenAnswer((_) async => null);
+        when(
+          mockNetworkLoader.load(
+            url: anyNamed('url'),
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+            ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+            customCacheDuration: anyNamed('customCacheDuration'),
+          ),
+        ).thenAnswer(
+          (_) async =>
+              (bytes: Uint8List(0), contentType: 'image/png', expireAt: null),
+        );
 
-      await taro.loadBytes(url);
+        await taro.loadBytes(url);
 
-      verify(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: true,
-        ifThrowMaxAgeHeaderError: false,
-        customCacheDuration: const Duration(minutes: 10),
-      )).called(1);
-    });
+        verify(
+          mockNetworkLoader.load(
+            url: anyNamed('url'),
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: true,
+            ifThrowMaxAgeHeaderError: false,
+            customCacheDuration: const Duration(minutes: 10),
+          ),
+        ).called(1);
+      },
+    );
 
-    test('checkMaxAgeIfExist setter is applied to the network loader',
-        () async {
-      taro.checkMaxAgeIfExist = true;
+    test(
+      'checkMaxAgeIfExist setter is applied to the network loader',
+      () async {
+        taro.checkMaxAgeIfExist = true;
 
-      const url = 'https://example.com/image.png';
-      when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
-          .thenAnswer((_) async => null);
-      when(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: Uint8List(0),
-          contentType: 'image/png',
-          expireAt: null,
-        ),
-      );
+        const url = 'https://example.com/image.png';
+        when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
+            .thenAnswer((_) async => null);
+        when(
+          mockNetworkLoader.load(
+            url: anyNamed('url'),
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+            ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+            customCacheDuration: anyNamed('customCacheDuration'),
+          ),
+        ).thenAnswer(
+          (_) async =>
+              (bytes: Uint8List(0), contentType: 'image/png', expireAt: null),
+        );
 
-      await taro.loadBytes(url);
+        await taro.loadBytes(url);
 
-      verify(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: true,
-        ifThrowMaxAgeHeaderError: false,
-        customCacheDuration: null,
-      )).called(1);
-    });
+        verify(
+          mockNetworkLoader.load(
+            url: anyNamed('url'),
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: true,
+            ifThrowMaxAgeHeaderError: false,
+            customCacheDuration: null,
+          ),
+        ).called(1);
+      },
+    );
 
-    test('ifThrowMaxAgeHeaderError setter is applied to the network loader',
-        () async {
-      taro.ifThrowMaxAgeHeaderError = true;
+    test(
+      'ifThrowMaxAgeHeaderError setter is applied to the network loader',
+      () async {
+        taro.ifThrowMaxAgeHeaderError = true;
 
-      const url = 'https://example.com/image.png';
-      when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
-          .thenAnswer((_) async => null);
-      when(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: Uint8List(0),
-          contentType: 'image/png',
-          expireAt: null,
-        ),
-      );
+        const url = 'https://example.com/image.png';
+        when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
+            .thenAnswer((_) async => null);
+        when(
+          mockNetworkLoader.load(
+            url: anyNamed('url'),
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+            ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+            customCacheDuration: anyNamed('customCacheDuration'),
+          ),
+        ).thenAnswer(
+          (_) async =>
+              (bytes: Uint8List(0), contentType: 'image/png', expireAt: null),
+        );
 
-      await taro.loadBytes(url);
+        await taro.loadBytes(url);
 
-      verify(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: false,
-        ifThrowMaxAgeHeaderError: true,
-        customCacheDuration: null,
-      )).called(1);
-    });
+        verify(
+          mockNetworkLoader.load(
+            url: anyNamed('url'),
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: false,
+            ifThrowMaxAgeHeaderError: true,
+            customCacheDuration: null,
+          ),
+        ).called(1);
+      },
+    );
 
     test('networkLoader setter replaces the loader in use', () async {
       final replacement = MockTaroLoaderNetwork();
@@ -248,76 +257,82 @@ void main() {
 
       when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
           .thenAnswer((_) async => null);
-      when(replacement.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: bytes,
-          contentType: 'image/png',
-          expireAt: null,
+      when(
+        replacement.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
         ),
-      );
-
-      final result = await taro.loadBytes(url);
-
-      expect(result, equals(bytes));
-      verifyNever(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      ));
-    });
-
-    test('networkLoaderTimeout setter replaces only the timeout of the client',
-        () async {
-      final replacement = MockTaroLoaderNetwork();
-      when(mockNetworkLoader.client).thenReturn(const HttpClient());
-      when(mockNetworkLoader.copyWith(client: anyNamed('client')))
-          .thenReturn(replacement);
-
-      taro.networkLoaderTimeout = const Duration(seconds: 5);
-
-      final client = verify(
-        mockNetworkLoader.copyWith(client: captureAnyNamed('client')),
-      ).captured.single;
-      expect(client, isA<HttpClient>());
-      expect(
-        (client as HttpClient).timeout,
-        equals(const Duration(seconds: 5)),
-      );
-
-      const url = 'https://example.com/image.png';
-      final bytes = Uint8List.fromList([4, 5, 6]);
-
-      when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
-          .thenAnswer((_) async => null);
-      when(replacement.load(
-        url: url,
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
+      ).thenAnswer(
         (_) async => (bytes: bytes, contentType: 'image/png', expireAt: null),
       );
 
       final result = await taro.loadBytes(url);
 
       expect(result, equals(bytes));
-      verifyNever(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      ));
+      verifyNever(
+        mockNetworkLoader.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
+        ),
+      );
     });
+
+    test(
+      'networkLoaderTimeout setter replaces only the timeout of the client',
+      () async {
+        final replacement = MockTaroLoaderNetwork();
+        when(mockNetworkLoader.client).thenReturn(const HttpClient());
+        when(mockNetworkLoader.copyWith(client: anyNamed('client')))
+            .thenReturn(replacement);
+
+        taro.networkLoaderTimeout = const Duration(seconds: 5);
+
+        final client = verify(
+          mockNetworkLoader.copyWith(client: captureAnyNamed('client')),
+        ).captured.single;
+        expect(client, isA<HttpClient>());
+        expect(
+          (client as HttpClient).timeout,
+          equals(const Duration(seconds: 5)),
+        );
+
+        const url = 'https://example.com/image.png';
+        final bytes = Uint8List.fromList([4, 5, 6]);
+
+        when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
+            .thenAnswer((_) async => null);
+        when(
+          replacement.load(
+            url: url,
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+            ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+            customCacheDuration: anyNamed('customCacheDuration'),
+          ),
+        ).thenAnswer(
+          (_) async => (bytes: bytes, contentType: 'image/png', expireAt: null),
+        );
+
+        final result = await taro.loadBytes(url);
+
+        expect(result, equals(bytes));
+        verifyNever(
+          mockNetworkLoader.load(
+            url: anyNamed('url'),
+            headers: anyNamed('headers'),
+            checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+            ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+            customCacheDuration: anyNamed('customCacheDuration'),
+          ),
+        );
+      },
+    );
 
     test('networkLoaderTimeout setter throws with a custom client', () async {
       when(mockNetworkLoader.client).thenReturn(_CustomHttpClient());
@@ -332,13 +347,15 @@ void main() {
 
       when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
           .thenAnswer((_) async => null);
-      when(mockNetworkLoader.load(
-        url: url,
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
+      when(
+        mockNetworkLoader.load(
+          url: url,
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
+        ),
+      ).thenAnswer(
         (_) async => (bytes: bytes, contentType: 'image/png', expireAt: null),
       );
 
@@ -360,10 +377,12 @@ void main() {
       final result = await taro.loadBytes(url);
 
       expect(result, equals(bytes));
-      verifyNever(mockStorageLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-      ));
+      verifyNever(
+        mockStorageLoader.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+        ),
+      );
     });
 
     test('configure sets onStorageError', () async {
@@ -373,18 +392,17 @@ void main() {
       const url = 'https://example.com/image.png';
       when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
           .thenThrow(Exception('Storage error'));
-      when(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: Uint8List(1),
-          contentType: 'image/png',
-          expireAt: null,
+      when(
+        mockNetworkLoader.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
         ),
+      ).thenAnswer(
+        (_) async =>
+            (bytes: Uint8List(1), contentType: 'image/png', expireAt: null),
       );
 
       await taro.loadBytes(url);
@@ -404,18 +422,17 @@ void main() {
           .thenAnswer((_) async => null);
 
       // Use anyNamed for flexible matching to ensure call is recorded
-      when(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer(
-        (_) async => (
-          bytes: Uint8List(0),
-          contentType: 'image/png',
-          expireAt: null,
+      when(
+        mockNetworkLoader.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
         ),
+      ).thenAnswer(
+        (_) async =>
+            (bytes: Uint8List(0), contentType: 'image/png', expireAt: null),
       );
 
       await taro.loadBytes(url);
@@ -425,13 +442,15 @@ void main() {
           .called(1);
 
       // Verify network loader was called with updated config
-      verify(mockNetworkLoader.load(
-        url: anyNamed('url'),
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: true,
-        ifThrowMaxAgeHeaderError: true,
-        customCacheDuration: const Duration(minutes: 5),
-      )).called(1);
+      verify(
+        mockNetworkLoader.load(
+          url: anyNamed('url'),
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: true,
+          ifThrowMaxAgeHeaderError: true,
+          customCacheDuration: const Duration(minutes: 5),
+        ),
+      ).called(1);
     });
   });
 }

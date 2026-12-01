@@ -2,17 +2,11 @@ import 'dart:js_interop';
 
 /// [https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch]
 @JS()
-external JSPromise<Response> fetch(
-  String url,
-  RequestInit init,
-);
+external JSPromise<Response> fetch(String url, RequestInit init);
 
 /// [https://developer.mozilla.org/en-US/docs/Web/API/RequestInit]
 extension type RequestInit._(JSObject _) implements JSObject {
-  external factory RequestInit({
-    Headers headers,
-    AbortSignal signal,
-  });
+  external factory RequestInit({Headers headers, AbortSignal signal});
 }
 
 /// [https://developer.mozilla.org/en-US/docs/Web/API/AbortController]
@@ -61,10 +55,7 @@ extension type ReadableStreamReadResult._(JSObject _) implements JSObject {
 extension type Headers._(JSObject _) implements JSObject {
   external factory Headers([JSObject init]);
 
-  external void append(
-    String name,
-    String value,
-  );
+  external void append(String name, String value);
 
   external void forEach(JSFunction callback);
 }

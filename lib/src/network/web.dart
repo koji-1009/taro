@@ -24,10 +24,7 @@ Future<TaroHttpResponse> get({
   try {
     response = await fetch(
       uri.toString(),
-      RequestInit(
-        headers: requestHeaders,
-        signal: abortController.signal,
-      ),
+      RequestInit(headers: requestHeaders, signal: abortController.signal),
     ).toDart.timeout(timeout);
 
     // A response without a body, such as 204, has no stream to read.
@@ -54,9 +51,11 @@ Future<TaroHttpResponse> get({
   }
   final responseBytes = bytesBuilder.takeBytes();
   final responseHeaders = <String, String>{};
-  response.headers.forEach((String value, String key, JSObject object) {
-    responseHeaders[key] = value;
-  }.toJS);
+  response.headers.forEach(
+    (String value, String key, JSObject object) {
+      responseHeaders[key] = value;
+    }.toJS,
+  );
 
   return TaroHttpResponse(
     statusCode: response.status,

@@ -38,16 +38,20 @@ void main() {
       when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
           .thenAnswer((_) async => null);
 
-      final completer = Completer<
-          ({Uint8List bytes, String contentType, DateTime? expireAt})?>();
+      final completer =
+          Completer<
+            ({Uint8List bytes, String contentType, DateTime? expireAt})?
+          >();
 
-      when(mockNetworkLoader.load(
-        url: url,
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenAnswer((_) => completer.future);
+      when(
+        mockNetworkLoader.load(
+          url: url,
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
+        ),
+      ).thenAnswer((_) => completer.future);
 
       await tester.pumpWidget(
         Directionality(
@@ -107,7 +111,7 @@ void main() {
           0x44,
           0x01,
           0x00,
-          0x3b
+          0x3b,
         ]),
         contentType: 'image/gif',
         expireAt: null,
@@ -120,13 +124,15 @@ void main() {
 
       when(mockStorageLoader.load(url: url, headers: anyNamed('headers')))
           .thenAnswer((_) async => null);
-      when(mockNetworkLoader.load(
-        url: url,
-        headers: anyNamed('headers'),
-        checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
-        ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
-        customCacheDuration: anyNamed('customCacheDuration'),
-      )).thenThrow(Exception('Network Error'));
+      when(
+        mockNetworkLoader.load(
+          url: url,
+          headers: anyNamed('headers'),
+          checkMaxAgeIfExist: anyNamed('checkMaxAgeIfExist'),
+          ifThrowMaxAgeHeaderError: anyNamed('ifThrowMaxAgeHeaderError'),
+          customCacheDuration: anyNamed('customCacheDuration'),
+        ),
+      ).thenThrow(Exception('Network Error'));
 
       await tester.pumpWidget(
         Directionality(

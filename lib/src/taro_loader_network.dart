@@ -17,8 +17,8 @@ class TaroHttpResponse {
     this.contentLength,
     this.isRedirect = false,
   }) : headers = headers.map(
-          (key, value) => MapEntry(key.toLowerCase(), value),
-        );
+         (key, value) => MapEntry(key.toLowerCase(), value),
+       );
 
   /// The status code of the response.
   final int statusCode;
@@ -94,29 +94,17 @@ abstract interface class TaroHttpClient {
 /// By default, it sends GET requests to the provided URL with `HttpClient` from `dart:io` on native platforms and with the `fetch` API on the web.
 class TaroLoaderNetwork {
   /// Creates a [TaroLoaderNetwork].
-  const TaroLoaderNetwork({
-    this.client = const HttpClient(),
-  });
+  const TaroLoaderNetwork({this.client = const HttpClient()});
 
-  factory TaroLoaderNetwork.timeout({
-    required Duration timeout,
-  }) =>
-      TaroLoaderNetwork(
-        client: HttpClient(
-          timeout: timeout,
-        ),
-      );
+  factory TaroLoaderNetwork.timeout({required Duration timeout}) =>
+      TaroLoaderNetwork(client: HttpClient(timeout: timeout));
 
   /// The [TaroHttpClient] instance used to send GET requests.
   final TaroHttpClient client;
 
   /// Creates a copy of this loader with the given fields replaced.
-  TaroLoaderNetwork copyWith({
-    TaroHttpClient? client,
-  }) {
-    return TaroLoaderNetwork(
-      client: client ?? this.client,
-    );
+  TaroLoaderNetwork copyWith({TaroHttpClient? client}) {
+    return TaroLoaderNetwork(client: client ?? this.client);
   }
 
   /// Loads the data from the provided URL with the given request headers.
@@ -130,22 +118,14 @@ class TaroLoaderNetwork {
   }) async {
     final uri = Uri.tryParse(url);
     if (uri == null || !uri.hasHttpScheme) {
-      throw TaroUriParseException(
-        url: url,
-      );
+      throw TaroUriParseException(url: url);
     }
 
     final TaroHttpResponse response;
     try {
-      response = await client.get(
-        uri: uri,
-        headers: headers,
-      );
+      response = await client.get(uri: uri, headers: headers);
     } on Exception catch (error) {
-      throw TaroNetworkException(
-        url: url,
-        error: error,
-      );
+      throw TaroNetworkException(url: url, error: error);
     }
 
     if (response.statusCode < 200 || response.statusCode >= 400) {
@@ -161,9 +141,7 @@ class TaroLoaderNetwork {
 
     if (response.bodyBytes.isEmpty) {
       // bodyBytes is empty
-      throw TaroEmptyResponseException(
-        url: url,
-      );
+      throw TaroEmptyResponseException(url: url);
     }
 
     DateTime? expireAt;
@@ -181,7 +159,8 @@ class TaroLoaderNetwork {
               cacheControl.toLowerCase().contains('max-age=')) {
             // max-age directive exists but couldn't be parsed
             throw const FormatException(
-                'Invalid max-age value in cache-control header');
+              'Invalid max-age value in cache-control header',
+            );
           }
           final age = int.tryParse(headerAge) ?? 0;
           if (maxAge != null) {
@@ -191,10 +170,7 @@ class TaroLoaderNetwork {
         }
       } on Exception catch (error) {
         if (ifThrowMaxAgeHeaderError) {
-          throw TaroNetworkException(
-            url: url,
-            error: error,
-          );
+          throw TaroNetworkException(url: url, error: error);
         }
       }
     }

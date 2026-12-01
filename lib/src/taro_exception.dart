@@ -12,9 +12,7 @@ typedef TaroStorageErrorCallback = void Function(
 /// [TaroLoadException] is thrown when there is an issue with loading data in the Taro library.
 final class TaroLoadException extends TaroException {
   /// Creates a [TaroLoadException].
-  const TaroLoadException({
-    required this.message,
-  });
+  const TaroLoadException({required this.message});
 
   /// The message describing the error.
   final String message;
@@ -27,9 +25,7 @@ final class TaroLoadException extends TaroException {
 /// It includes the original exception that caused the error.
 final class TaroStorageException extends TaroException {
   /// Creates a [TaroStorageException].
-  const TaroStorageException({
-    required this.exception,
-  });
+  const TaroStorageException({required this.exception});
 
   /// The original exception that caused the error.
   final Exception exception;
@@ -75,9 +71,7 @@ final class TaroStorageFailureException extends TaroException {
 /// It includes the URL that was being parsed.
 final class TaroUriParseException extends TaroException {
   /// Creates a [TaroUriParseException].
-  const TaroUriParseException({
-    required this.url,
-  });
+  const TaroUriParseException({required this.url});
 
   /// The URL that was being parsed.
   final String url;
@@ -90,10 +84,7 @@ final class TaroUriParseException extends TaroException {
 /// It includes the URL that was being accessed and the original error that caused the issue.
 final class TaroNetworkException extends TaroException {
   /// Creates a [TaroNetworkException].
-  const TaroNetworkException({
-    required this.url,
-    required this.error,
-  });
+  const TaroNetworkException({required this.url, required this.error});
 
   /// The URL that was being accessed.
   final String url;
@@ -143,9 +134,7 @@ final class TaroHttpResponseException extends TaroException {
 /// This exception is thrown when the response body is empty.
 final class TaroEmptyResponseException extends TaroException {
   /// Creates a [TaroEmptyResponseException].
-  const TaroEmptyResponseException({
-    required this.url,
-  });
+  const TaroEmptyResponseException({required this.url});
 
   /// The URL that was being accessed.
   final String url;
