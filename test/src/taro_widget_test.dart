@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:taro/src/taro.dart';
@@ -50,8 +50,9 @@ void main() {
       )).thenAnswer((_) => completer.future);
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: TaroWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: TaroWidget(
             url: url,
             placeholder: (context, url) => const Text('Loading...'),
           ),
@@ -128,8 +129,9 @@ void main() {
       )).thenThrow(Exception('Network Error'));
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: TaroWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: TaroWidget(
             url: url,
             errorBuilder: (context, url, error, stackTrace) =>
                 const Text('Error Occurred'),

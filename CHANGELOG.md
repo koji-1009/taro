@@ -1,3 +1,8 @@
+## Unreleased
+
+* **TEST**: Remove the dependency on `package:flutter/material.dart` from the tests.
+* **CHORE**: Update the example to Flutter 3.50.0 and import widgets from `package:material_ui` instead of `package:flutter/material.dart`.
+
 ## 2.1.1
 
 * **FIX**: `networkLoaderTimeout` changes only the timeout of the default client, and throws a `StateError` for a custom client instead of replacing it.
