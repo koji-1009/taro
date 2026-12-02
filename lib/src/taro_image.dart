@@ -91,7 +91,7 @@ class TaroImage extends ImageProvider<TaroImage> {
       });
       rethrow;
     } finally {
-      chunkEvents.close();
+      unawaited(chunkEvents.close());
     }
   }
 

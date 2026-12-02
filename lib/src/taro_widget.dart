@@ -1,6 +1,8 @@
+/// @docImport 'package:taro/src/taro_image.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 import 'package:taro/src/taro.dart';
-import 'package:taro/src/taro_image.dart';
 
 /// A builder that creates a widget when an error occurs while loading the data.
 typedef TaroErrorBuilder = Widget Function(
