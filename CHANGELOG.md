@@ -1,5 +1,7 @@
-## Unreleased
+## 2.2.0
 
+* **FEAT**: Require Dart 3.13.0 and Flutter 3.47.0.
+* **CHORE**: Enable stricter lints, including `unawaited_futures`, `always_use_package_imports` and `prefer_final_locals`, and reformat the code in the style of the new language version.
 * **TEST**: Remove the dependency on `package:flutter/material.dart` from the tests.
 * **CHORE**: Update the example to Flutter 3.50.0 and import widgets from `package:material_ui` instead of `package:flutter/material.dart`.
 
