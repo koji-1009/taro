@@ -5,14 +5,6 @@ import 'package:flutter/foundation.dart';
 /// The cache file information which saved in storage.
 @immutable
 class CacheFileInfo {
-  const CacheFileInfo({required this.contentType, required this.expireAt});
-
-  /// The content type of the cache.
-  final String contentType;
-
-  /// The expiration date of the cache.
-  final DateTime? expireAt;
-
   /// Restores a [CacheFileInfo] from the string written by [toJson].
   ///
   /// Throws a [FormatException] if the string is not a cache file info, so
@@ -48,6 +40,14 @@ class CacheFileInfo {
       expireAt: DateTime.tryParse(expireAt ?? ''),
     );
   }
+
+  const CacheFileInfo({required this.contentType, required this.expireAt});
+
+  /// The content type of the cache.
+  final String contentType;
+
+  /// The expiration date of the cache.
+  final DateTime? expireAt;
 
   String toJson() => jsonEncode({
     'content_type': contentType,

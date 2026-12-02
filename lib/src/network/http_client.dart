@@ -1,8 +1,7 @@
 import 'dart:async';
 
+import 'package:taro/src/network/shared.dart' as client;
 import 'package:taro/src/taro_loader_network.dart';
-
-import 'shared.dart' as client;
 
 /// [HttpClient] is a class that manages the sending of GET requests to the provided URL.
 class HttpClient implements TaroHttpClient {
