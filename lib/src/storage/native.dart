@@ -25,9 +25,7 @@ Future<Directory> _getCacheDir() async {
 }
 
 /// Load [Uint8List] from storage.
-Future<Uint8List?> load({
-  required String filename,
-}) async {
+Future<Uint8List?> load({required String filename}) async {
   final cacheDir = await _getCacheDir();
   final cacheFile = File('${cacheDir.path}/$filename');
   final cacheInfoFile = File('${cacheDir.path}/$filename.json');

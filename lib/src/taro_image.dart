@@ -128,6 +128,7 @@ class TaroImage extends ImageProvider<TaroImage> {
       : Object.hash(url, scale, useHeadersHashCode);
 
   @override
-  String toString() => ''
+  String toString() =>
+      ''
       '${objectRuntimeType(this, 'TaroImage')}(url: $url, scale: $scale, useHeadersHashCode: $useHeadersHashCode, headers: $headers, checkMaxAgeIfExist: $checkMaxAgeIfExist, ifThrowMaxAgeHeaderError: $ifThrowMaxAgeHeaderError, customCacheDuration: $customCacheDuration)';
 }

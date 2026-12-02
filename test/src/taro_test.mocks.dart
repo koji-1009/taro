@@ -29,24 +29,14 @@ import 'package:taro/src/taro_loader_storage.dart' as _i5;
 
 class _FakeTaroHttpClient_0 extends _i1.SmartFake
     implements _i2.TaroHttpClient {
-  _FakeTaroHttpClient_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeTaroHttpClient_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeTaroLoaderNetwork_1 extends _i1.SmartFake
     implements _i2.TaroLoaderNetwork {
-  _FakeTaroLoaderNetwork_1(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeTaroLoaderNetwork_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [TaroLoaderNetwork].
@@ -55,82 +45,56 @@ class _FakeTaroLoaderNetwork_1 extends _i1.SmartFake
 class MockTaroLoaderNetwork extends _i1.Mock implements _i2.TaroLoaderNetwork {
   @override
   _i2.TaroHttpClient get client => (super.noSuchMethod(
-        Invocation.getter(#client),
-        returnValue: _FakeTaroHttpClient_0(
-          this,
-          Invocation.getter(#client),
-        ),
-        returnValueForMissingStub: _FakeTaroHttpClient_0(
-          this,
-          Invocation.getter(#client),
-        ),
-      ) as _i2.TaroHttpClient);
+    Invocation.getter(#client),
+    returnValue: _FakeTaroHttpClient_0(this, Invocation.getter(#client)),
+    returnValueForMissingStub: _FakeTaroHttpClient_0(
+      this,
+      Invocation.getter(#client),
+    ),
+  ) as _i2.TaroHttpClient);
 
   @override
   _i2.TaroLoaderNetwork copyWith({_i2.TaroHttpClient? client}) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #copyWith,
-          [],
-          {#client: client},
-        ),
+        Invocation.method(#copyWith, [], {#client: client}),
         returnValue: _FakeTaroLoaderNetwork_1(
           this,
-          Invocation.method(
-            #copyWith,
-            [],
-            {#client: client},
-          ),
+          Invocation.method(#copyWith, [], {#client: client}),
         ),
         returnValueForMissingStub: _FakeTaroLoaderNetwork_1(
           this,
-          Invocation.method(
-            #copyWith,
-            [],
-            {#client: client},
-          ),
+          Invocation.method(#copyWith, [], {#client: client}),
         ),
       ) as _i2.TaroLoaderNetwork);
 
   @override
   _i3.Future<({_i4.Uint8List bytes, String contentType, DateTime? expireAt})?>
-      load({
+  load({
     required String? url,
     required Map<String, String>? headers,
     bool? checkMaxAgeIfExist = false,
     bool? ifThrowMaxAgeHeaderError = false,
     Duration? customCacheDuration,
   }) =>
-          (super.noSuchMethod(
-            Invocation.method(
-              #load,
-              [],
-              {
-                #url: url,
-                #headers: headers,
-                #checkMaxAgeIfExist: checkMaxAgeIfExist,
-                #ifThrowMaxAgeHeaderError: ifThrowMaxAgeHeaderError,
-                #customCacheDuration: customCacheDuration,
-              },
-            ),
-            returnValue: _i3.Future<
-                ({
-                  _i4.Uint8List bytes,
-                  String contentType,
-                  DateTime? expireAt
-                })?>.value(),
-            returnValueForMissingStub: _i3.Future<
-                ({
-                  _i4.Uint8List bytes,
-                  String contentType,
-                  DateTime? expireAt
-                })?>.value(),
-          ) as _i3.Future<
-              ({
-                _i4.Uint8List bytes,
-                String contentType,
-                DateTime? expireAt
-              })?>);
+      (super.noSuchMethod(
+        Invocation.method(#load, [], {
+          #url: url,
+          #headers: headers,
+          #checkMaxAgeIfExist: checkMaxAgeIfExist,
+          #ifThrowMaxAgeHeaderError: ifThrowMaxAgeHeaderError,
+          #customCacheDuration: customCacheDuration,
+        }),
+        returnValue:
+            _i3.Future<
+              ({_i4.Uint8List bytes, String contentType, DateTime? expireAt})?
+            >.value(),
+        returnValueForMissingStub:
+            _i3.Future<
+              ({_i4.Uint8List bytes, String contentType, DateTime? expireAt})?
+            >.value(),
+      ) as _i3.Future<
+        ({_i4.Uint8List bytes, String contentType, DateTime? expireAt})?
+      >);
 }
 
 /// A class which mocks [TaroLoaderStorage].
@@ -141,19 +105,11 @@ class MockTaroLoaderStorage extends _i1.Mock implements _i5.TaroLoaderStorage {
   _i3.Future<_i4.Uint8List?> load({
     required String? url,
     Map<String, String>? headers = const {},
-  }) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #load,
-          [],
-          {
-            #url: url,
-            #headers: headers,
-          },
-        ),
-        returnValue: _i3.Future<_i4.Uint8List?>.value(),
-        returnValueForMissingStub: _i3.Future<_i4.Uint8List?>.value(),
-      ) as _i3.Future<_i4.Uint8List?>);
+  }) => (super.noSuchMethod(
+    Invocation.method(#load, [], {#url: url, #headers: headers}),
+    returnValue: _i3.Future<_i4.Uint8List?>.value(),
+    returnValueForMissingStub: _i3.Future<_i4.Uint8List?>.value(),
+  ) as _i3.Future<_i4.Uint8List?>);
 
   @override
   _i3.Future<void> save({
@@ -162,20 +118,15 @@ class MockTaroLoaderStorage extends _i1.Mock implements _i5.TaroLoaderStorage {
     required _i4.Uint8List? bytes,
     required String? contentType,
     required DateTime? expireAt,
-  }) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #save,
-          [],
-          {
-            #url: url,
-            #headers: headers,
-            #bytes: bytes,
-            #contentType: contentType,
-            #expireAt: expireAt,
-          },
-        ),
-        returnValue: _i3.Future<void>.value(),
-        returnValueForMissingStub: _i3.Future<void>.value(),
-      ) as _i3.Future<void>);
+  }) => (super.noSuchMethod(
+    Invocation.method(#save, [], {
+      #url: url,
+      #headers: headers,
+      #bytes: bytes,
+      #contentType: contentType,
+      #expireAt: expireAt,
+    }),
+    returnValue: _i3.Future<void>.value(),
+    returnValueForMissingStub: _i3.Future<void>.value(),
+  ) as _i3.Future<void>);
 }

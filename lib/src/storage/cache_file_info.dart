@@ -5,10 +5,7 @@ import 'package:flutter/foundation.dart';
 /// The cache file information which saved in storage.
 @immutable
 class CacheFileInfo {
-  const CacheFileInfo({
-    required this.contentType,
-    required this.expireAt,
-  });
+  const CacheFileInfo({required this.contentType, required this.expireAt});
 
   /// The content type of the cache.
   final String contentType;
@@ -53,7 +50,7 @@ class CacheFileInfo {
   }
 
   String toJson() => jsonEncode({
-        'content_type': contentType,
-        'expire_at': expireAt?.toUtc().toIso8601String(),
-      });
+    'content_type': contentType,
+    'expire_at': expireAt?.toUtc().toIso8601String(),
+  });
 }

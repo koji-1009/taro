@@ -8,9 +8,7 @@ import 'package:taro/src/storage/web_cache.dart';
 const _cacheName = 'taro';
 
 /// Load [Uint8List] from storage.
-Future<Uint8List?> load({
-  required String filename,
-}) async {
+Future<Uint8List?> load({required String filename}) async {
   final cacheStorage = window.caches;
   if (cacheStorage == null) {
     throw UnsupportedError('[taro][storage] Cache API is not supported');
@@ -86,7 +84,7 @@ Future<void> save({
           ResponseOptions(
             headers: {
               'content-type': 'text/plain',
-              'content-length': '${cacheInfoFileJson.length}'
+              'content-length': '${cacheInfoFileJson.length}',
             }.jsify(),
           ),
         ),

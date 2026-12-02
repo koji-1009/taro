@@ -25,13 +25,8 @@ import 'package:taro/src/taro_loader_network.dart' as _i2;
 
 class _FakeTaroHttpResponse_0 extends _i1.SmartFake
     implements _i2.TaroHttpResponse {
-  _FakeTaroHttpResponse_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeTaroHttpResponse_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [TaroHttpClient].
@@ -42,39 +37,19 @@ class MockTaroHttpClient extends _i1.Mock implements _i2.TaroHttpClient {
   _i3.Future<_i2.TaroHttpResponse> get({
     required Uri? uri,
     required Map<String, String>? headers,
-  }) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #get,
-          [],
-          {
-            #uri: uri,
-            #headers: headers,
-          },
-        ),
-        returnValue:
-            _i3.Future<_i2.TaroHttpResponse>.value(_FakeTaroHttpResponse_0(
-          this,
-          Invocation.method(
-            #get,
-            [],
-            {
-              #uri: uri,
-              #headers: headers,
-            },
-          ),
-        )),
-        returnValueForMissingStub:
-            _i3.Future<_i2.TaroHttpResponse>.value(_FakeTaroHttpResponse_0(
-          this,
-          Invocation.method(
-            #get,
-            [],
-            {
-              #uri: uri,
-              #headers: headers,
-            },
-          ),
-        )),
-      ) as _i3.Future<_i2.TaroHttpResponse>);
+  }) => (super.noSuchMethod(
+    Invocation.method(#get, [], {#uri: uri, #headers: headers}),
+    returnValue: _i3.Future<_i2.TaroHttpResponse>.value(
+      _FakeTaroHttpResponse_0(
+        this,
+        Invocation.method(#get, [], {#uri: uri, #headers: headers}),
+      ),
+    ),
+    returnValueForMissingStub: _i3.Future<_i2.TaroHttpResponse>.value(
+      _FakeTaroHttpResponse_0(
+        this,
+        Invocation.method(#get, [], {#uri: uri, #headers: headers}),
+      ),
+    ),
+  ) as _i3.Future<_i2.TaroHttpResponse>);
 }

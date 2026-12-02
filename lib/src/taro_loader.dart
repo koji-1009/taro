@@ -49,10 +49,7 @@ class TaroLoader {
   }) async {
     Uint8List? storageBytes;
     try {
-      storageBytes = await _storageLoader.load(
-        url: url,
-        headers: headers,
-      );
+      storageBytes = await _storageLoader.load(url: url, headers: headers);
     } on Exception catch (e) {
       _onStorageError?.call(
         TaroStorageFailureException(

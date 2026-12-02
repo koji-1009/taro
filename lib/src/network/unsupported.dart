@@ -7,5 +7,4 @@ Future<TaroHttpResponse> get({
   required Uri uri,
   required Map<String, String> headers,
   required Duration timeout,
-}) async =>
-    throw UnimplementedError();
+}) async => throw UnimplementedError();

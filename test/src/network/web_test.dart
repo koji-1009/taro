@@ -114,9 +114,7 @@ void main() {
     test('get aborts the request when the headers do not arrive', () async {
       final connectionClosed = messages.firstWhere((m) => m == 'closed');
 
-      const client = HttpClient(
-        timeout: Duration(milliseconds: 200),
-      );
+      const client = HttpClient(timeout: Duration(milliseconds: 200));
 
       await expectLater(
         client.get(
@@ -134,9 +132,7 @@ void main() {
     test('get aborts the request when the body stalls', () async {
       final connectionClosed = messages.firstWhere((m) => m == 'closed');
 
-      const client = HttpClient(
-        timeout: Duration(milliseconds: 200),
-      );
+      const client = HttpClient(timeout: Duration(milliseconds: 200));
 
       await expectLater(
         client.get(
@@ -152,9 +148,7 @@ void main() {
     });
 
     test('get does not time out while the body keeps arriving', () async {
-      const client = HttpClient(
-        timeout: Duration(milliseconds: 200),
-      );
+      const client = HttpClient(timeout: Duration(milliseconds: 200));
 
       final response = await client.get(
         uri: Uri.parse('http://127.0.0.1:$port/slow'),

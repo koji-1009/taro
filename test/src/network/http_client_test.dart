@@ -19,12 +19,12 @@ void main() {
     Future<Uri> serve(
       Future<void> Function(HttpRequest request) handler,
     ) async {
-      final boundServer =
-          await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      server = boundServer;
-      unawaited(
-        boundServer.forEach(handler).catchError((Object _) {}),
+      final boundServer = await HttpServer.bind(
+        InternetAddress.loopbackIPv4,
+        0,
       );
+      server = boundServer;
+      unawaited(boundServer.forEach(handler).catchError((Object _) {}));
 
       return Uri.parse(
         'http://${boundServer.address.address}:${boundServer.port}/image',
@@ -92,10 +92,7 @@ void main() {
       });
 
       const client = HttpClient();
-      final response = await client.get(
-        uri: uri,
-        headers: const {},
-      );
+      final response = await client.get(uri: uri, headers: const {});
 
       expect(response.statusCode, equals(404));
       expect(response.reasonPhrase, equals('Not Found'));
@@ -109,15 +106,10 @@ void main() {
         await request.response.close();
       });
 
-      const client = HttpClient(
-        timeout: Duration(milliseconds: 100),
-      );
+      const client = HttpClient(timeout: Duration(milliseconds: 100));
 
       await expectLater(
-        client.get(
-          uri: uri,
-          headers: const {},
-        ),
+        client.get(uri: uri, headers: const {}),
         throwsA(isA<TimeoutException>()),
       );
 
@@ -126,8 +118,10 @@ void main() {
 
     test('get aborts the request when the body stalls', () async {
       // A raw socket server, so the test can see the client disconnect.
-      final serverSocket =
-          await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final serverSocket = await ServerSocket.bind(
+        InternetAddress.loopbackIPv4,
+        0,
+      );
       addTearDown(serverSocket.close);
 
       final connectionClosed = Completer<void>();
@@ -160,15 +154,10 @@ void main() {
         'http://${serverSocket.address.address}:${serverSocket.port}/image',
       );
 
-      const client = HttpClient(
-        timeout: Duration(milliseconds: 100),
-      );
+      const client = HttpClient(timeout: Duration(milliseconds: 100));
 
       await expectLater(
-        client.get(
-          uri: uri,
-          headers: const {},
-        ),
+        client.get(uri: uri, headers: const {}),
         throwsA(isA<TimeoutException>()),
       );
       await expectLater(
@@ -189,37 +178,33 @@ void main() {
       });
 
       const client = HttpClient();
-      final response = await client.get(
-        uri: uri,
-        headers: const {},
-      );
+      final response = await client.get(uri: uri, headers: const {});
 
       expect(response.contentLength, equals(4));
       expect(response.bodyBytes, equals([1, 2, 3, 4]));
     });
 
-    test('get returns a decompressed gzip body with a content length',
-        () async {
-      final body = List<int>.generate(10000, (i) => i % 256);
-      final compressed = gzip.encode(body);
-      final uri = await serve((request) async {
-        request.response
-          ..statusCode = HttpStatus.ok
-          ..headers.set(HttpHeaders.contentEncodingHeader, 'gzip')
-          ..headers.contentLength = compressed.length
-          ..add(compressed);
-        await request.response.close();
-      });
+    test(
+      'get returns a decompressed gzip body with a content length',
+      () async {
+        final body = List<int>.generate(10000, (i) => i % 256);
+        final compressed = gzip.encode(body);
+        final uri = await serve((request) async {
+          request.response
+            ..statusCode = HttpStatus.ok
+            ..headers.set(HttpHeaders.contentEncodingHeader, 'gzip')
+            ..headers.contentLength = compressed.length
+            ..add(compressed);
+          await request.response.close();
+        });
 
-      const client = HttpClient();
-      final response = await client.get(
-        uri: uri,
-        headers: const {},
-      );
+        const client = HttpClient();
+        final response = await client.get(uri: uri, headers: const {});
 
-      expect(response.contentLength, equals(body.length));
-      expect(response.bodyBytes, equals(body));
-    });
+        expect(response.contentLength, equals(body.length));
+        expect(response.bodyBytes, equals(body));
+      },
+    );
 
     test('get does not time out while the body keeps arriving', () async {
       final uri = await serve((request) async {
@@ -238,14 +223,9 @@ void main() {
         await request.response.close();
       });
 
-      const client = HttpClient(
-        timeout: Duration(milliseconds: 200),
-      );
+      const client = HttpClient(timeout: Duration(milliseconds: 200));
 
-      final response = await client.get(
-        uri: uri,
-        headers: const {},
-      );
+      final response = await client.get(uri: uri, headers: const {});
 
       expect(response.bodyBytes, equals([0, 1, 2, 3, 4]));
     });

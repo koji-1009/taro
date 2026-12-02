@@ -150,7 +150,7 @@ class TaroWidget extends StatelessWidget {
       },
       errorBuilder: errorBuilder != null
           ? (context, error, stackTrace) =>
-              errorBuilder!(context, url, error, stackTrace)
+                errorBuilder!(context, url, error, stackTrace)
           : null,
       semanticLabel: semanticLabel,
       excludeFromSemantics: excludeFromSemantics,

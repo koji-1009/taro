@@ -131,48 +131,52 @@ void main() {
       });
     });
 
-    test('load deletes the info file and returns null if data file is missing',
-        () async {
-      await loader.save(
-        url: url,
-        headers: const {},
-        bytes: bytes,
-        contentType: contentType,
-        expireAt: null,
-      );
+    test(
+      'load deletes the info file and returns null if data file is missing',
+      () async {
+        await loader.save(
+          url: url,
+          headers: const {},
+          bytes: bytes,
+          contentType: contentType,
+          expireAt: null,
+        );
 
-      final filename = '${sha256.convert(utf8.encode(url))}';
-      final cacheFile = File('${tempDir.path}/taro/$filename');
-      final cacheInfoFile = File('${tempDir.path}/taro/$filename.json');
+        final filename = '${sha256.convert(utf8.encode(url))}';
+        final cacheFile = File('${tempDir.path}/taro/$filename');
+        final cacheInfoFile = File('${tempDir.path}/taro/$filename.json');
 
-      expect(await cacheInfoFile.exists(), isTrue);
-      await cacheFile.delete();
+        expect(await cacheInfoFile.exists(), isTrue);
+        await cacheFile.delete();
 
-      final loadedBytes = await loader.load(url: url, headers: const {});
+        final loadedBytes = await loader.load(url: url, headers: const {});
 
-      expect(loadedBytes, isNull);
-      expect(await cacheInfoFile.exists(), isFalse);
-    });
+        expect(loadedBytes, isNull);
+        expect(await cacheInfoFile.exists(), isFalse);
+      },
+    );
 
-    test('load wraps a corrupted cache info file in TaroStorageException',
-        () async {
-      await loader.save(
-        url: url,
-        headers: const {},
-        bytes: bytes,
-        contentType: contentType,
-        expireAt: null,
-      );
+    test(
+      'load wraps a corrupted cache info file in TaroStorageException',
+      () async {
+        await loader.save(
+          url: url,
+          headers: const {},
+          bytes: bytes,
+          contentType: contentType,
+          expireAt: null,
+        );
 
-      final filename = '${sha256.convert(utf8.encode(url))}';
-      await File('${tempDir.path}/taro/$filename.json')
-          .writeAsString('{"content_type": 1}');
+        final filename = '${sha256.convert(utf8.encode(url))}';
+        await File('${tempDir.path}/taro/$filename.json')
+            .writeAsString('{"content_type": 1}');
 
-      expect(
-        () => loader.load(url: url, headers: const {}),
-        throwsA(isA<TaroStorageException>()),
-      );
-    });
+        expect(
+          () => loader.load(url: url, headers: const {}),
+          throwsA(isA<TaroStorageException>()),
+        );
+      },
+    );
 
     test('load wraps storage errors in TaroStorageException', () async {
       PathProviderPlatform.instance = _ThrowingPathProviderPlatform();

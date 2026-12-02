@@ -203,10 +203,14 @@ void main() {
 
   group('TaroStorageOperationType', () {
     test('has load and save values', () {
-      expect(TaroStorageOperationType.values,
-          contains(TaroStorageOperationType.load));
-      expect(TaroStorageOperationType.values,
-          contains(TaroStorageOperationType.save));
+      expect(
+        TaroStorageOperationType.values,
+        contains(TaroStorageOperationType.load),
+      );
+      expect(
+        TaroStorageOperationType.values,
+        contains(TaroStorageOperationType.save),
+      );
       expect(TaroStorageOperationType.values.length, equals(2));
     });
   });
